@@ -23,4 +23,11 @@ Los datos se guardan en memoria.
 
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
-Probar a mano: `dotnet run --project src/Liga.Api` (puerto 5080)
+Probar a mano: `dotnet run --project src/Liga.Api` (puerto 5080).
+
+`POST /partidos` con `{ "id", "golesLocal", "golesVisitante" }` guarda el marcador de un partido que ya existe (200). Id desconocido: 404. Gol ausente o negativo: 400. El 0-0 es válido. `GET /equipos/{id}/partidos` devuelve los partidos de ese equipo, local o visitante, ordenados por fecha e id. Equipo desconocido: 404.
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:5080/partidos -ContentType application/json -Body '{"id":9,"golesLocal":1,"golesVisitante":0}'
+Invoke-RestMethod http://localhost:5080/equipos/camba-cua/partidos
+```

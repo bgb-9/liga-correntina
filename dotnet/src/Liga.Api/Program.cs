@@ -32,10 +32,54 @@ List<Partido> partidos =
 
 app.MapGet("/equipos", () => equipos);
 
+app.MapPost("/partidos", (PedidoResultado pedido) => GuardarResultado(partidos, pedido));
+
+app.MapGet("/equipos/{id}/partidos", (string id) => ObtenerPartidos(equipos, partidos, id));
+
 app.Run();
+
+static IResult GuardarResultado(List<Partido> partidos, PedidoResultado pedido)
+{
+    if (!SonGolesValidos(pedido))
+        return Results.BadRequest();
+
+    var indice = partidos.FindIndex(partido => partido.Id == pedido.Id);
+    if (indice < 0)
+        return Results.NotFound();
+
+    var actualizado = partidos[indice] with
+    {
+        GolesLocal = pedido.GolesLocal,
+        GolesVisitante = pedido.GolesVisitante,
+    };
+    partidos[indice] = actualizado;
+    return Results.Ok(actualizado);
+}
+
+static bool SonGolesValidos(PedidoResultado pedido) =>
+    pedido.GolesLocal is >= 0 && pedido.GolesVisitante is >= 0;
+
+static bool HayEquipo(Equipo[] equipos, string id) =>
+    equipos.Any(equipo => equipo.Id == id);
+
+static IResult ObtenerPartidos(Equipo[] equipos, List<Partido> partidos, string id)
+{
+    if (!HayEquipo(equipos, id))
+        return Results.NotFound();
+
+    var delEquipo = partidos
+        .Where(partido => partido.Local == id || partido.Visitante == id)
+        .OrderBy(partido => partido.Fecha)
+        .ThenBy(partido => partido.Id)
+        .ToArray();
+
+    return Results.Ok(delEquipo);
+}
 
 public record Equipo(string Id, string Nombre);
 
 public record Partido(int Id, int Fecha, string Local, string Visitante, int? GolesLocal, int? GolesVisitante);
+
+public record PedidoResultado(int Id, int? GolesLocal, int? GolesVisitante);
 
 public partial class Program;

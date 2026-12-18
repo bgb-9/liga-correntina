@@ -36,6 +36,7 @@ src/
 
 - Componente: máximo 60 líneas de JSX + lógica.
 - Props: máximo 5. Más → agrupar en un objeto tipado.
+- Quiero ver cada partido en una tarjeta, y que se note quién ganó
 
 ## TypeScript
 

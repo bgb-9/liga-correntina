@@ -1,0 +1,9 @@
+1. **HU-1:** cumple (carga y consulta); E2E `dotnet/tests/Liga.Api.Tests/PartidosTests.cs::HU1_cargar_un_resultado_y_verlo_en_el_equipo` ([Trait("Category", "E2E")]).
+2. **Criterios:** cumplen CA-1 a CA-7, con sus tests homónimos en `dotnet/tests/Liga.Api.Tests/PartidosTests.cs`: CA-1 `CA1_post_devuelve_el_partido_actualizado`, CA-2 `CA2_post_con_id_inexistente_responde_404`, CA-3 `CA3_post_con_gol_negativo_responde_400_y_no_cambia`, CA-4 `CA4_get_devuelve_partidos_del_equipo_ordenados`, CA-5 `CA5_post_sin_un_gol_responde_400_y_no_cambia`, CA-6 `CA6_get_de_equipo_inexistente_responde_404` y CA-7 `CA7_post_cero_a_cero_responde_200`.
+3. **T3:** aparece `[x]` en `dotnet/specs/cargar-resultados/tasks.md`, pero no hay evidencia verificable en el repositorio de que estuviera marcada antes de crear los E2E.
+4. **Tareas:** todas aparecen `[x]`; no se detecta una tarea sin marcar ni una discrepancia clara con los archivos, aunque no puede verificarse el orden cronológico T3→T4.
+5. **Casos borde:** falta un test específico de golesVisitante negativo; también falta desempate por id con la misma fecha y ambos goles ausentes. `CA-5` cubre ambos campos ausentes en un mismo test mediante dos POST.
+6. **Código solo para tests:** no se identifica.
+7. **Fuera de alcance:** el agente no identifica cambios de código/tests/docs propios de la tarea fuera de la spec; una referencia a `revision.md` posterior al alcance no constituye un cambio de implementación.
+8. **Estándares:** `dotnet/src/Liga.Api/Program.cs` concentra lógica y supera el límite propio de 15 líneas en el endpoint `GuardarResultado`; `SonGolesValidos` no usa el prefijo booleano exigido. `dotnet/tests/Liga.Api.Tests/PartidosTests.cs` está dentro del límite de 200 líneas.
+9. **Otros hallazgos:** no se identifica una tarea de `tasks.md` sin marcar ni código test-only; falta verificar el orden cronológico T3→T4 y no hay evidencia verificable de T3 previo a los E2E.
